@@ -1,0 +1,164 @@
+:root {
+    --borda-horizontal: 5vh;
+    --borda-vertical: 5vh;
+    --ajuste-borda-tabuleiro: 4px;
+    /* 2px top + 2px bottom */
+    --casa: calc((100vh - 2 * var(--borda-horizontal)) / 8);
+    --tabuleiro-largura: calc(8 * var(--casa) + 4px);
+    --total-largura: calc(var(--tabuleiro-largura) + 2 * var(--borda-vertical));
+}
+
+.peça {
+    height: 50%;
+    width: 50%;
+    cursor: pointer;
+}
+
+.white{
+    background-color: black;
+}
+
+.black{
+    border-radius: 100%;
+    background-color: white;
+    border: 2px solid black;
+}
+
+.rock.white  {
+    background-image: url("../img/WRock.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.rock.black  {
+    background-image: url("../img/BRock.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+
+.knight.white  {
+    background-image: url("../img/WKnight.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.knight.black  {
+    background-image: url("../img/BKnight.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+
+.bishop.white  {
+    background-image: url("../img/WBishop.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.bishop.black  {
+    background-image: url("../img/BBishop.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+
+.queen.white  {
+    background-image: url("../img/WQueen.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.queen.black  {
+    background-image: url("../img/BQueen.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+
+.king.white  {
+    background-image: url("../img/WKing.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.king.black  {
+    background-image: url("../img/BKing.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.pawn.black{
+    background-image: url("../img/BPawn.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+.pawn.white{
+    background-image: url("../img/WPawn.png");
+    background-size: cover; /* para preencher o elemento */
+    background-repeat: no-repeat; /* evitar repetição */
+    background-position: center;
+}
+
+body {
+    min-height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: radial-gradient(rgb(36, 36, 36), black);
+}
+
+#TabuleiroCompleto {
+    display: flex;
+    flex-direction: column;
+    width: var(--total-largura);
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+header,
+footer {
+    height: var(--borda-horizontal);
+    width: var(--total-largura);
+    background-color: black;
+    flex-shrink: 0;
+}
+
+.middle-row {
+    display: flex;
+    flex-direction: row;
+    width: var(--total-largura);
+    height: calc(8 * var(--casa) + var(--ajuste-borda-tabuleiro));
+    box-sizing: border-box;
+}
+
+aside {
+    width: var(--borda-vertical);
+    height: 100%;
+    background-color: black;
+    flex-shrink: 0;
+}
+
+#Tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(8, var(--casa));
+    grid-template-rows: repeat(8, var(--casa));
+    border: 2px solid white;
+    box-sizing: border-box;
+}
+
+.Casa {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: var(--casa);
+    height: var(--casa);
+    outline: 1px solid black;
+}
